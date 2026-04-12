@@ -1,6 +1,6 @@
 Package: enhancer
-Version: 1.1.0
-Date: 2025-10-21
+Version: 1.1.1
+Date: 2026-04-07
 Title: Mixed-Effects Models Enhancing Functions
 Authors@R: c(
     person("Giovanny","Covarrubias-Pazaran", email="cova_ruber@live.com.mx", role=c("aut","cre"),
@@ -15,9 +15,9 @@ License: GPL (>= 2)
 Author: Giovanny Covarrubias-Pazaran [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-7194-3837>)
 Repository: CRAN
-Suggests: rmarkdown, knitr, orthopolynom, RSpectra, evola,
+Enhances: rmarkdown, knitr, orthopolynom, RSpectra, evola,
         lme4breeding, sommer
 Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2025-11-12 02:38:20 UTC; giovannycovarrubias
-Date/Publication: 2025-11-17 09:00:02 UTC
+Packaged: 2026-04-12 02:24:35 UTC; giovannycovarrubias
+Date/Publication: 2026-04-12 05:10:21 UTC

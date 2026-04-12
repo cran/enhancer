@@ -1,5 +1,5 @@
 c92af69db27fcc04442bb751198e4eb6 *ChangeLog
-c21161008b32cd0fe9f7b07ee5e9308d *DESCRIPTION
+b70e5a83a2ee544f2ae0765bb29919a0 *DESCRIPTION
 1acf9dc55920af73ce4efa99608f6673 *NAMESPACE
 7e16e45ad68a0b14b1b837d7cf84be58 *R/AllClass.R
 624767d0354af8e1b241b37c712764c1 *R/notExported.R
@@ -68,7 +68,7 @@ e41ef6d6b528465bd6b9395515b1bff9 *man/map.plot.Rd
 4ac3323cf6bebeee315f58117b12896d *man/neMarker.Rd
 586683f75fddcc0e0ff810b374a9ac77 *man/overlay.Rd
 f148703b910d376c8f6d9b69410d9b16 *man/propMissing.Rd
-eb13dcda9c0264e24b149cdd01b40a5c *man/redmm.Rd
+59ee1c650d63abe82ff83fc87d2d3a47 *man/redmm.Rd
 276c1cbd36514ba3af9c74b195e7692a *man/replaceValues.Rd
 3a30c77fd802c1b3c5b229fd5356b63d *man/rrm.Rd
 f4ecab2d00142724233650f1a7145fc4 *man/simGECorMat.Rd
