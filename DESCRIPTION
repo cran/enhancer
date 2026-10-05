@@ -1,6 +1,6 @@
 Package: enhancer
-Version: 1.1.1
-Date: 2026-04-07
+Version: 1.1.2
+Date: 2026-10-01
 Title: Mixed-Effects Models Enhancing Functions
 Authors@R: c(
     person("Giovanny","Covarrubias-Pazaran", email="cova_ruber@live.com.mx", role=c("aut","cre"),
@@ -19,5 +19,5 @@ Enhances: rmarkdown, knitr, orthopolynom, RSpectra, evola,
         lme4breeding, sommer
 Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2026-04-12 02:24:35 UTC; giovannycovarrubias
-Date/Publication: 2026-04-12 05:10:21 UTC
+Packaged: 2026-10-05 04:31:53 UTC; giovannycovarrubias
+Date/Publication: 2026-10-05 16:40:19 UTC
