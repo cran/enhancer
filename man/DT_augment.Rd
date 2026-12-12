@@ -35,10 +35,12 @@ head(DT)
 \donttest{
 
 ############## sommer ##################
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
 mix1 <- mmes(TSW ~ Check.Gen,
              random = ~ Block + Genotype:Check,
+             control = mmes_control(),
              data=DT)
 summary(mix1)$varcomp
 
@@ -67,4 +69,3 @@ condVAR <- lapply(BLUP, function(x){attr(x, which="postVar")}) # take sqrt() for
 
 }
 \keyword{datasets}
-

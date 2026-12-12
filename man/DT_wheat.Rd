@@ -80,7 +80,8 @@ head(DT)
 \donttest{
 
 ############## sommer ###############
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
 # if using mmes=TRUE provide Gu as inverse
 Ki <- solve(K + diag(1e-4,ncol(K),ncol(K)))
@@ -89,6 +90,7 @@ attr(Ki, 'inverse')=TRUE
 mix0 <- mmes(pheno~1,
              random = ~vsm(ism(id),Gu=Ki),
              rcov=~units,
+             control = mmes_control(),
              data=DT[which(DT$env == "e1"),])
 summary(mix0)$varcomp
 

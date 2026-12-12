@@ -37,7 +37,8 @@ DT$genof <- as.factor(DT$geno)
 \donttest{
 
 ############# sommer #############
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
 A <- diag(7); colnames(A) <- rownames(A) <- 1:7;A # if you want to provide a covariance matrix
 # if ussing mmes=TRUE provide Gu with inverses and give more iterations
@@ -49,6 +50,7 @@ attr(Ai, 'inverse')=TRUE
 modh <- mmes(sugar~1, 
              random=~vsm(ism(overlay(femalef,malef, sparse = FALSE)), Gu=Ai) 
              + genof,
+             control = mmes_control(),
              data=DT)
 summary(modh)$varcomp
 #                          VarComp VarCompSE   Zratio
@@ -92,4 +94,3 @@ condVAR <- lapply(BLUP, function(x){attr(x, which="postVar")}) # take sqrt() for
 
 }
 \keyword{datasets}
-

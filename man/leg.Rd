@@ -38,9 +38,11 @@ x <- sort(rep(1:3,100))
 
 \donttest{
 
-library(orthopolynom)
+if(requireNamespace("orthopolynom")){
  leg(x, n=1)
  leg(x, n=2)
+}
+
 }
 
 }

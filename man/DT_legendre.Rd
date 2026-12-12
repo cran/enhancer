@@ -34,12 +34,14 @@ head(DT)
 ########################################
 ############### sommer #################
 ########################################
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
 library(orthopolynom)
 mRR2<-mmes(Y~ 1 + Xf
            , random=~ vsm(usm(leg(X,1)),ism(SUBJECT))
            , rcov=~units
+           , control = mmes_control()
            , data=DT)
 summary(mRR2)$varcomp
 

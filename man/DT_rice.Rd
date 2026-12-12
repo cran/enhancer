@@ -50,7 +50,8 @@ M <- atcg1234(GT)
 ##############################################
 ############### sommer.      #################
 ##############################################
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
 A <- A.mat(M$M)
 # if using henderson=TRUE provide Gu as inverse
@@ -61,6 +62,7 @@ attr(Ai, 'inverse')=TRUE
 mix <- mmes(Protein.content~1,
             random = ~vsm(ism(geno), Gu=Ai) + geno,
             rcov=~units,
+            control = mmes_control(),
             data=DT)
 summary(mix)$varcomp
 
@@ -77,6 +79,7 @@ head(DTL)
 mix <- mmes(value~trait,
             random = ~vsm(usm(trait),ism(geno), Gu=Ai) ,
             rcov=~vsm(dsm(trait), ism(units)),
+            control = mmes_control(),
             data=DTL)
 summary(mix)$varcomp
 cov2cor(mix$theta$`vsm(usm(trait), ism(geno), Gu = Ai`)

@@ -60,12 +60,16 @@ A <- A.matr(marks)
 ##############################################
 ###############  sommer.     #################
 ##############################################
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
 A <- A.mat(marks)
 D <- D.mat(marks)
 # if using mmes=TRUE provide Gu as inverse
-Ai <- solve(A + diag(1e-4,ncol(A),ncol(A)))
+K <- A + diag(1e-4, nrow(A))
+Ai <- chol2inv(chol(K))
+Ai <- (Ai + t(Ai)) / 2
+colnames(Ai) <- rownames(Ai) <- colnames(A)
 Ai <- as(as(as( Ai,  "dMatrix"), "generalMatrix"), "CsparseMatrix")
 attr(Ai, 'inverse')=TRUE
 ###=========================================####
@@ -73,6 +77,7 @@ attr(Ai, 'inverse')=TRUE
 ###=========================================####
 ans <- mmes(tuber_shape~1,
             random=~vsm(ism(Name), Gu=Ai),
+            control = mmes_control(),
             data=DT2)
 summary(ans)$varcomp
 #                  VarComp  VarCompSE    Zratio

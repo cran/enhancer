@@ -52,14 +52,15 @@ head(DT)
 
 ######## sommer #########
 
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
 
 ## mmec uses the inverse of the relationship matrix
 Ai <- solve(A + diag(1e-4,ncol(A),ncol(A)))
 Ai <- as(as(as( Ai,  "dMatrix"), "generalMatrix"), "CsparseMatrix")
 attr(Ai, 'inverse')=TRUE
-mix2 <- mmes(Yield~1, henderson=TRUE,
+mix2 <- mmes(Yield~1, control = mmes_control(formulation = "henderson"),
               random=~vsm(ism(id),Gu=Ai)
                       + Rowf + Colf,
               rcov=~units,
@@ -100,8 +101,8 @@ Ai <- solve(A + diag(1e-4,ncol(A),ncol(A)))
 Ai <- as(as(as( Ai,  "dMatrix"), "generalMatrix"), "CsparseMatrix")
 attr(Ai, 'inverse')=TRUE
 #### be patient take some time
-ansm <- mmes( value ~ trait, # henderson=TRUE,
-               random=~ vsm(usm(trait), ism(id), Gu=Ai), 
+ansm <- mmes( value ~ trait, control = mmes_control(formulation = "henderson"),
+               random=~ vsm(usm(trait), ism(id), Gu=Ai),
                rcov=~ vsm(dsm(trait), ism(units)),
                data=DTL)
 cov2cor(ansm$theta[[1]])
@@ -187,4 +188,3 @@ pareto(res)
 
 }
 \keyword{datasets}
-

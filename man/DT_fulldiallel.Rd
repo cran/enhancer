@@ -35,9 +35,10 @@ head(DT)
 
 ############## sommer ################
 
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
-mix <- mmes(stems~1, random=~female+male, data=DT)
+mix <- mmes(stems~1, random=~female+male, control = mmes_control(), data=DT)
 summary(mix)$varcomp
 #                VarComp VarCompSE   Zratio
 # female:sigma2 1.985694  1.283948 1.546554

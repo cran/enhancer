@@ -48,7 +48,8 @@ DT=DT[with(DT, order(envf_repf)), ]
 \donttest{
 
 
-if(requireNamespace("sommer")){
+if(requireNamespace("sommer", quietly = TRUE) &&
+   utils::packageVersion("sommer") >= "4.5.27"){
   library(sommer)
   MMTi <- solve(MMT + diag(1e-4,ncol(MMT),ncol(MMT)))
   MMTi[lower.tri(MMTi)] <- t(MMTi)[lower.tri(MMTi)] # fill the lower triangular
@@ -57,6 +58,7 @@ if(requireNamespace("sommer")){
   # fit the models
   mixm2 <- mmes(value ~ 1,
                 random=~vsm(ism(envf_repf)) + vsm(dsm(envf_repf), ism(id), Gu=MMTi, rotation=TRUE),
+                control = mmes_control(),
                 data = DT
   )
   summary(mixm2)$varcomp
@@ -83,4 +85,3 @@ H0 <- ran2$id
 
 }
 \keyword{datasets}
-
