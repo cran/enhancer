@@ -1,9 +1,9 @@
 c92af69db27fcc04442bb751198e4eb6 *ChangeLog
-bf5e1e4bd9866188028acdb94ad9de32 *DESCRIPTION
+bef3464e2994fe96b0d7fb4d37e507b4 *DESCRIPTION
 8c8032894476a6922782daf24f31d8e7 *NAMESPACE
 853d0cbeb3f93630407ace602e2094b5 *R/AllClass.R
 624767d0354af8e1b241b37c712764c1 *R/notExported.R
-45f2432c28d0a3240add954b419e8bf3 *R/utils.R
+7cbfd8e83288bd30645892150cf2fb96 *R/utils.R
 771b3eaf7e167d8782e27781eb041e45 *README.md
 948d0a4776c0e4aa8f31624fb333f2be *data/DT_augment.RData
 a20764f4d83c7f15f7f7b97fd5b7352d *data/DT_big.RData
@@ -43,7 +43,7 @@ e1a2b45de5db406c0c2564b42bc4ad26 *man/DT_halfdiallel.Rd
 a6a967542d61bef3ad80b8bf8587b5dc *man/DT_ige.Rd
 3ac432ccc07796a025ff71a3aab0b97c *man/DT_legendre.Rd
 3d355bcc3304b8b1f3584c711b81bec7 *man/DT_mohring.Rd
-e3f9cdab6278ef589dd716a4afe7c14a *man/DT_polyploid.Rd
+569dd6b18a2b83f07ffde971537e155d *man/DT_polyploid.Rd
 64a4e0dab77dc02e53adfd141d9c62f2 *man/DT_rice.Rd
 f3f619b01b392307155ae0d3d5b4b4c5 *man/DT_sleepstudy.Rd
 3ca3c3714f8bce82540a7380ff1a55bf *man/DT_technow.Rd

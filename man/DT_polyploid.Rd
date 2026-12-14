@@ -63,8 +63,8 @@ A <- A.matr(marks)
 if(requireNamespace("sommer", quietly = TRUE) &&
    utils::packageVersion("sommer") >= "4.5.27"){
 library(sommer)
-A <- A.mat(marks)
-D <- D.mat(marks)
+A <- A.mat(marks, ploidy=4)
+D <- D.mat(marks, ploidy=4)
 # if using mmes=TRUE provide Gu as inverse
 K <- A + diag(1e-4, nrow(A))
 Ai <- chol2inv(chol(K))
@@ -80,9 +80,9 @@ ans <- mmes(tuber_shape~1,
             control = mmes_control(),
             data=DT2)
 summary(ans)$varcomp
-#                  VarComp  VarCompSE    Zratio
-# Name:Ai:sigma2 0.1536639 0.06277530  2.447841
-# units:sigma2   0.9119941 0.06928765 13.162433
+  #                    term parameter  estimate   StdError   Zratio
+  # vsm(ism(Name), Gu = Ai)    sigma2 0.8101329 0.22311924 3.630942
+  # vsm(ism(units))            sigma2 0.5112430 0.06805288 7.512437
 
 }
 
